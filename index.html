@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23D40511'/><text y='.82em' x='6' font-size='55' font-family='Arial Black,Impact,sans-serif' font-weight='900' fill='%23FFCC00' letter-spacing='-4'>DHL</text></svg>" />
+  <title>DHL Express — Simulador de Entrega 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --yellow:#FFCC00; --red:#D40511; --dark:#111111; --mid:#3a3a3a; --muted:#888; --border:#e2e2e2; --surface:#f7f7f7; }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:#000000;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:40px 16px 60px}
+    .topbar{width:100%;max-width:560px;display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .logo{display:flex;align-items:center;gap:10px}
+    .logo-badge{background:var(--red);color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:-1px;padding:4px 12px 3px;border-radius:6px;line-height:1}
+    .logo-tag{display:flex;flex-direction:column;line-height:1.15}
+    .logo-tag span:first-child{font-family:'Syne',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:#ffffff}
+    .logo-tag span:last-child{font-size:.65rem;color:rgba(255,255,255,.5);letter-spacing:1px}
+    .year-pill{background:var(--yellow);color:var(--dark);font-family:'Syne',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:1.5px;padding:4px 12px;border-radius:999px}
+    .card{width:100%;max-width:560px;background:#fff;border-radius:20px;box-shadow:0 2px 4px rgba(0,0,0,.04),0 12px 40px rgba(0,0,0,.08);overflow:hidden}
+    .card-accent{height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--yellow) 100%)}
+    .card-body{padding:32px}
+    .section-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.25rem;color:var(--dark);margin-bottom:4px}
+    .section-sub{font-size:.78rem;color:var(--muted);margin-bottom:24px}
+    .flabel{font-size:.7rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+    .finput{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;font-family:'Inter',sans-serif;font-size:.92rem;color:var(--dark);outline:none;transition:border-color .18s,box-shadow .18s;appearance:none}
+    .finput:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(212,5,17,.09);background:#fff}
+    .toggle-wrap{display:flex;align-items:center;gap:14px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:12px 16px;cursor:pointer;transition:border-color .18s;user-select:none}
+    .toggle-wrap:hover{border-color:#bbb}
+    .toggle-track{width:46px;height:26px;background:#d1d1d1;border-radius:999px;position:relative;transition:background .25s;flex-shrink:0}
+    .toggle-track.on{background:var(--red)}
+    .toggle-thumb{width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:transform .22s cubic-bezier(.4,0,.2,1);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+    .toggle-track.on .toggle-thumb{transform:translateX(20px)}
+    .toggle-info{flex:1}
+    .toggle-info strong{font-size:.88rem;font-weight:600;color:var(--dark);display:block}
+    .toggle-info small{font-size:.72rem;color:var(--muted)}
+    .pill-group{display:grid;gap:8px}
+    .pill-group.cols3{grid-template-columns:repeat(3,1fr)}
+    .pill-group.cols2{grid-template-columns:repeat(2,1fr)}
+    .seg-pill{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 8px;text-align:center;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s}
+    .seg-pill:hover{border-color:#bbb}
+    .seg-pill.active{border-color:var(--red);background:#fff5f5;box-shadow:0 0 0 2px rgba(212,5,17,.10)}
+    .seg-pill .pill-icon{font-size:1.3rem;display:block;margin-bottom:4px}
+    .seg-pill .pill-label{font-size:.75rem;font-weight:600;color:var(--mid);display:block}
+    .seg-pill .pill-sub{font-size:.62rem;color:var(--muted);display:block;margin-top:2px}
+    .seg-pill.active .pill-label{color:var(--red)}
+    .divider{height:1px;background:var(--border);margin:24px 0}
+    .btn-row{display:flex;gap:10px}
+    .btn-calc{flex:1;background:var(--red);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:1px;text-transform:uppercase;border:none;border-radius:12px;padding:14px 24px;cursor:pointer;transition:background .18s,transform .12s,box-shadow .18s;box-shadow:0 4px 14px rgba(212,5,17,.28);display:flex;align-items:center;justify-content:center;gap:8px}
+    .btn-calc:hover{background:#b8040e;transform:translateY(-1px);box-shadow:0 6px 18px rgba(212,5,17,.32)}
+    .btn-calc:active{transform:translateY(0)}
+    .btn-clear{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:14px 20px;font-family:'Inter',sans-serif;font-size:.85rem;color:var(--muted);cursor:pointer;transition:border-color .18s,color .18s}
+    .btn-clear:hover{border-color:#aaa;color:var(--dark)}
+    .error-msg{display:none;font-size:.78rem;color:var(--red);margin-top:8px;font-weight:500}
+    .error-msg.show{display:block}
+    .result-panel{display:none;margin-top:24px;border-radius:16px;overflow:hidden;animation:slideUp .35s cubic-bezier(.4,0,.2,1)}
+    .result-panel.show{display:block}
+    @keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .result-header{background:linear-gradient(135deg,#111 0%,#2a2a2a 100%);padding:22px 24px 20px;position:relative;overflow:hidden}
+    .result-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--yellow) 0%,var(--red) 100%)}
+    .result-eyebrow{font-size:.65rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--yellow);margin-bottom:6px}
+    .result-date-main{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:#fff;line-height:1.2}
+    .result-region-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(255,204,0,.15);border:1px solid rgba(255,204,0,.3);border-radius:999px;padding:3px 10px;font-size:.68rem;color:var(--yellow);font-weight:500;margin-top:10px}
+    .timeline-wrap{background:#fafafa;border:1px solid var(--border);border-top:none;border-radius:0 0 16px 16px;padding:20px 22px 18px}
+    .tl-row{display:flex;align-items:flex-start;gap:12px;position:relative;padding-bottom:16px}
+    .tl-row:last-child{padding-bottom:0}
+    .tl-row:not(:last-child)::before{content:'';position:absolute;left:14px;top:30px;bottom:0;width:1.5px;background:var(--border)}
+    .tl-dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.82rem;z-index:1}
+    .tl-content{flex:1;padding-top:4px}
+    .tl-title{font-size:.82rem;font-weight:600;color:var(--dark)}
+    .tl-desc{font-size:.72rem;color:var(--muted);margin-top:2px;line-height:1.4}
+    .tl-badge{display:inline-block;background:#fff3e0;border:1px solid #ffd180;border-radius:4px;font-size:.65rem;color:#e65100;padding:1px 6px;margin-top:3px;font-weight:500}
+    @keyframes truckBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+    .truck-icon{display:inline-block;animation:truckBounce 1.4s ease-in-out infinite}
+    .field{margin-bottom:20px}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-badge">DHL</div>
+      <div class="logo-tag"><span>Express</span><span>Simulador de Entrega</span></div>
+    </div>
+    <div class="year-pill">Brasil 2026</div>
+  </div>
+
+  <div class="card">
+    <div class="card-accent"></div>
+    <div class="card-body">
+      <div class="section-title">Calcular Prazo</div>
+      <p class="section-sub">Preencha os campos abaixo para obter a previsão de entrega.</p>
+
+      <div class="field">
+        <label class="flabel" for="releaseDate">Data de Liberação Contratual</label>
+        <input type="date" id="releaseDate" class="finput" min="2026-01-01" max="2026-12-31" />
+      </div>
+
+      <div class="field">
+        <label class="flabel">Status de Estoque</label>
+        <div class="toggle-wrap" onclick="toggleStock()">
+          <div class="toggle-track on" id="toggleTrack"><div class="toggle-thumb"></div></div>
+          <div class="toggle-info">
+            <strong id="stockLabel">Com Estoque</strong>
+            <small id="stockSub">Pronto para expedição</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="flabel">Porte do Pedido</label>
+        <div class="pill-group cols3" id="sizeGroup">
+          <div class="seg-pill active" data-size="small" onclick="selectSize(this)">
+            <span class="pill-icon">📦</span><span class="pill-label">Pequeno</span><span class="pill-sub">até 10 kg</span>
+          </div>
+          <div class="seg-pill" data-size="medium" onclick="selectSize(this)">
+            <span class="pill-icon">🗃</span><span class="pill-label">Médio</span><span class="pill-sub">10–100 kg</span>
+          </div>
+          <div class="seg-pill" data-size="large" onclick="selectSize(this)">
+            <span class="pill-icon">🏗</span><span class="pill-label">Grande</span><span class="pill-sub">&gt;100 kg</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="flabel">Região de Destino</label>
+        <div class="pill-group cols2" id="regionGroup">
+          <div class="seg-pill active" data-region="sul" onclick="selectRegion(this)">
+            <span class="pill-icon">🌲</span><span class="pill-label">Sul</span><span class="pill-sub">PR · SC · RS</span>
+          </div>
+          <div class="seg-pill" data-region="sudeste" onclick="selectRegion(this)">
+            <span class="pill-icon">🏙</span><span class="pill-label">Sudeste</span><span class="pill-sub">SP · RJ · MG · ES</span>
+          </div>
+          <div class="seg-pill" data-region="centroeste" onclick="selectRegion(this)">
+            <span class="pill-icon">🌾</span><span class="pill-label">Centro-Oeste</span><span class="pill-sub">GO · MT · MS · DF</span>
+          </div>
+          <div class="seg-pill" data-region="nordeste" onclick="selectRegion(this)">
+            <span class="pill-icon">🌊</span><span class="pill-label">Nordeste</span><span class="pill-sub">BA · PE · CE · …</span>
+          </div>
+          <div class="seg-pill" data-region="norte" onclick="selectRegion(this)" style="grid-column:span 2">
+            <span class="pill-icon">🌳</span><span class="pill-label">Norte</span><span class="pill-sub">AM · PA · RO · AC · RR · AP · TO</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div id="errorMsg" class="error-msg">⚠ Por favor, selecione a data de liberação contratual.</div>
+
+      <div class="btn-row">
+        <button class="btn-calc" onclick="calcular()"><span class="truck-icon">🚚</span> Calcular Entrega</button>
+        <button class="btn-clear" onclick="limpar()">Limpar</button>
+      </div>
+
+      <div id="resultPanel" class="result-panel">
+        <div class="result-header">
+          <div class="result-eyebrow">📦 Previsão de Entrega</div>
+          <div id="resultDateMain" class="result-date-main">—</div>
+          <div id="resultRegionTag" class="result-region-tag">—</div>
+        </div>
+        <div class="timeline-wrap"><div id="timeline"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <p style="margin-top:20px;font-size:.7rem;color:rgba(255,255,255,.3);text-align:center;letter-spacing:.5px;">
+    Feriados nacionais 2026 · Dias úteis · Distância estimada a partir de São Paulo
+  </p>
+
+  <script>
+    const HOLIDAYS = new Set(['2026-01-01','2026-02-16','2026-02-17','2026-04-03','2026-04-21','2026-05-01','2026-06-04','2026-09-07','2026-10-12','2026-11-02','2026-11-20','2026-12-25']);
+    const HOLIDAY_NAMES = {'2026-01-01':'Confraternização Universal','2026-02-16':'Carnaval','2026-02-17':'Carnaval','2026-04-03':'Paixão de Cristo','2026-04-21':'Tiradentes','2026-05-01':'Dia do Trabalho','2026-06-04':'Corpus Christi','2026-09-07':'Independência do Brasil','2026-10-12':'N. Sra. Aparecida','2026-11-02':'Finados','2026-11-20':'Consciência Negra','2026-12-25':'Natal'};
+
+    // Dias úteis de trânsito por região e porte (distância de SP)
+    const DELIVERY_DAYS = {
+      sul:        {small:9,  medium:10, large:12},
+      sudeste:    {small:8,  medium:10, large:11},
+      centroeste: {small:11, medium:13, large:15},
+      nordeste:   {small:13, medium:14, large:15},
+      norte:      {small:14, medium:15, large:16}
+    };
+    const REGION_LABELS = {sul:'Sul (PR · SC · RS)',sudeste:'Sudeste (SP · RJ · MG · ES)',centroeste:'Centro-Oeste (GO · MT · MS · DF)',nordeste:'Nordeste (BA · PE · CE · …)',norte:'Norte (AM · PA · RO · …)'};
+    const REGION_ICONS  = {sul:'🌲',sudeste:'🏙',centroeste:'🌾',nordeste:'🌊',norte:'🌳'};
+    const SIZE_LABELS   = {small:'Pedido Pequeno (até 10 kg)',medium:'Pedido Médio (10–100 kg)',large:'Pedido Grande (>100 kg)'};
+
+    let hasStock=true, selectedSize='small', selectedRegion='sul';
+
+    function toKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+    function isBusinessDay(d){const w=d.getDay();return w!==0&&w!==6&&!HOLIDAYS.has(toKey(d))}
+    function addCalDays(d,n){const r=new Date(d);r.setDate(r.getDate()+n);return r}
+    function addBizDays(d,n){const r=new Date(d);let a=0;while(a<n){r.setDate(r.getDate()+1);if(isBusinessDay(r))a++}return r}
+    function nextBizDay(d){const r=new Date(d);while(!isBusinessDay(r))r.setDate(r.getDate()+1);return r}
+    function fmtLong(d){const ds=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'],ms=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];return String(d.getDate()).padStart(2,'0')+' de '+ms[d.getMonth()]+' de '+d.getFullYear()+' · '+ds[d.getDay()]}
+    function fmtShort(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
+    function dayName(d){return['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][d.getDay()]}
+    function getHols(from,to){const h=[],c=new Date(from);while(c<=to){const k=toKey(c);if(HOLIDAYS.has(k))h.push({name:HOLIDAY_NAMES[k]});c.setDate(c.getDate()+1)}return h}
+
+    function toggleStock(){hasStock=!hasStock;document.getElementById('toggleTrack').classList.toggle('on',hasStock);document.getElementById('stockLabel').textContent=hasStock?'Com Estoque':'Sem Estoque';document.getElementById('stockSub').textContent=hasStock?'Pronto para expedição':'+15 dias corridos de produção'}
+    function selectSize(el){document.querySelectorAll('#sizeGroup .seg-pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');selectedSize=el.dataset.size}
+    function selectRegion(el){document.querySelectorAll('#regionGroup .seg-pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');selectedRegion=el.dataset.region}
+
+    function calcular(){
+      const err=document.getElementById('errorMsg'),raw=document.getElementById('releaseDate').value;
+      if(!raw){err.classList.add('show');return}err.classList.remove('show');
+      const [y,m,d]=raw.split('-').map(Number),rel=new Date(y,m-1,d);
+      const hasProd=!hasStock,prodEnd=hasProd?addCalDays(rel,15):new Date(rel);
+      const ship=nextBizDay(prodEnd),biz=DELIVERY_DAYS[selectedRegion][selectedSize],del=addBizDays(ship,biz),hols=getHols(ship,del);
+      render(rel,prodEnd,ship,del,biz,hols,hasProd);
+    }
+
+    function render(rel,prodEnd,ship,del,biz,hols,hasProd){
+      document.getElementById('resultDateMain').textContent=fmtLong(del);
+      document.getElementById('resultRegionTag').innerHTML=REGION_ICONS[selectedRegion]+' '+REGION_LABELS[selectedRegion]+' · '+biz+' dias úteis de trânsito';
+      const tl=document.getElementById('timeline');tl.innerHTML='';
+      const steps=[
+        {bg:'#e8f5e9',col:'#2e7d32',icon:'📋',title:'Liberação Contratual',desc:fmtShort(rel)+' · '+dayName(rel)},
+        ...(hasProd?[{bg:'#fff8e1',col:'#f57f17',icon:'🏭',title:'Produção (+15 dias corridos)',desc:'Término: '+fmtShort(prodEnd)+' · '+dayName(prodEnd)}]:[]),
+        {bg:'#fce4ec',col:'#c62828',icon:'🚀',title:'Expedição · '+SIZE_LABELS[selectedSize],desc:'Saída: '+fmtShort(ship)+' · Trânsito de '+biz+' dias úteis → '+REGION_LABELS[selectedRegion].split(' ')[0]},
+        ...(hols.length>0?[{bg:'#fff3e0',col:'#e65100',icon:'🗓',title:hols.length+' feriado(s) desconsiderado(s)',desc:hols.slice(0,3).map(h=>h.name).join(', ')+(hols.length>3?' +mais '+(hols.length-3):''),badge:true}]:[]),
+        {bg:'#FFCC00',col:'#333',icon:'✅',title:'Previsão de Entrega',desc:fmtShort(del)+' · '+dayName(del),bold:true}
+      ];
+      steps.forEach(s=>{
+        const r=document.createElement('div');r.className='tl-row';
+        r.innerHTML='<div class="tl-dot" style="background:'+s.bg+';border:1.5px solid '+s.col+'22"><span>'+s.icon+'</span></div><div class="tl-content"><div class="tl-title"'+(s.bold?' style="font-size:.86rem"':'')+'>'+s.title+'</div><div class="tl-desc">'+s.desc+'</div>'+(s.badge?'<span class="tl-badge">⚠ Pulados no cálculo</span>':'')+'</div>';
+        tl.appendChild(r);
+      });
+      const p=document.getElementById('resultPanel');p.classList.remove('show');void p.offsetWidth;p.classList.add('show');
+    }
+
+    function limpar(){
+      document.getElementById('releaseDate').value='';
+      document.getElementById('errorMsg').classList.remove('show');
+      document.getElementById('resultPanel').classList.remove('show');
+      document.getElementById('timeline').innerHTML='';
+      hasStock=true;document.getElementById('toggleTrack').classList.add('on');
+      document.getElementById('stockLabel').textContent='Com Estoque';document.getElementById('stockSub').textContent='Pronto para expedição';
+      selectedSize='small';document.querySelectorAll('#sizeGroup .seg-pill').forEach((p,i)=>p.classList.toggle('active',i===0));
+      selectedRegion='sul';document.querySelectorAll('#regionGroup .seg-pill').forEach((p,i)=>p.classList.toggle('active',i===0));
+    }
+  </script>
+</body>
+</html>
