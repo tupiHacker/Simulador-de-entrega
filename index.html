@@ -1,241 +1,597 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23D40511'/><text y='.82em' x='6' font-size='55' font-family='Arial Black,Impact,sans-serif' font-weight='900' fill='%23FFCC00' letter-spacing='-4'>DHL</text></svg>" />
-  <title>DHL Express — Simulador de Entrega 2026</title>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23D40511'/><text y='.82em' x='6' font-size='55' font-family='Arial Black,Impact,sans-serif' font-weight='900' fill='%23FFCC00' letter-spacing='-4'>DHL</text></svg>"/>
+  <title>DHL Express — Ferramentas 2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <style>
-    :root { --yellow:#FFCC00; --red:#D40511; --dark:#111111; --mid:#3a3a3a; --muted:#888; --border:#e2e2e2; --surface:#f7f7f7; }
+    :root{--y:#FFCC00;--r:#D40511;--dark:#111;--mid:#3a3a3a;--mu:#888;--br:#e2e2e2;--sf:#f7f7f7}
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'Inter',sans-serif;background:#000000;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:40px 16px 60px}
-    .topbar{width:100%;max-width:560px;display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    body{font-family:'Inter',sans-serif;background:#000;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:32px 16px 60px}
+
+    /* ── Topbar ── */
+    .topbar{width:100%;max-width:620px;display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
     .logo{display:flex;align-items:center;gap:10px}
-    .logo-badge{background:var(--red);color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:-1px;padding:4px 12px 3px;border-radius:6px;line-height:1}
+    .logo-badge{background:var(--r);color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:-1px;padding:4px 12px 3px;border-radius:6px;line-height:1}
     .logo-tag{display:flex;flex-direction:column;line-height:1.15}
-    .logo-tag span:first-child{font-family:'Syne',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:#ffffff}
-    .logo-tag span:last-child{font-size:.65rem;color:rgba(255,255,255,.5);letter-spacing:1px}
-    .year-pill{background:var(--yellow);color:var(--dark);font-family:'Syne',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:1.5px;padding:4px 12px;border-radius:999px}
-    .card{width:100%;max-width:560px;background:#fff;border-radius:20px;box-shadow:0 2px 4px rgba(0,0,0,.04),0 12px 40px rgba(0,0,0,.08);overflow:hidden}
-    .card-accent{height:5px;background:linear-gradient(90deg,var(--red) 0%,var(--yellow) 100%)}
-    .card-body{padding:32px}
-    .section-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.25rem;color:var(--dark);margin-bottom:4px}
-    .section-sub{font-size:.78rem;color:var(--muted);margin-bottom:24px}
-    .flabel{font-size:.7rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
-    .finput{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;font-family:'Inter',sans-serif;font-size:.92rem;color:var(--dark);outline:none;transition:border-color .18s,box-shadow .18s;appearance:none}
-    .finput:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(212,5,17,.09);background:#fff}
-    .toggle-wrap{display:flex;align-items:center;gap:14px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:12px 16px;cursor:pointer;transition:border-color .18s;user-select:none}
+    .logo-tag span:first-child{font-family:'Syne',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:#fff}
+    .logo-tag span:last-child{font-size:.65rem;color:rgba(255,255,255,.4);letter-spacing:1px}
+    .year-pill{background:var(--y);color:var(--dark);font-family:'Syne',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:1.5px;padding:4px 12px;border-radius:999px}
+
+    /* ── Tab nav ── */
+    .tab-nav{width:100%;max-width:620px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:20px}
+    .tab-btn{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 8px;cursor:pointer;transition:all .2s;text-align:center;color:rgba(255,255,255,.5);font-family:'Inter',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.3px}
+    .tab-btn:hover{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
+    .tab-btn.active{background:#fff;border-color:#fff;color:var(--dark);font-weight:600}
+    .tab-btn .tab-icon{font-size:1.1rem;display:block;margin-bottom:4px}
+
+    /* ── Card ── */
+    .card{width:100%;max-width:620px;background:#fff;border-radius:20px;box-shadow:0 2px 4px rgba(0,0,0,.08),0 16px 48px rgba(0,0,0,.18);overflow:hidden;display:none}
+    .card.active{display:block}
+    .card-accent{height:5px;background:linear-gradient(90deg,var(--r) 0%,var(--y) 100%)}
+    .card-body{padding:30px 32px}
+
+    /* ── Typography ── */
+    .sec-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.2rem;color:var(--dark);margin-bottom:3px}
+    .sec-sub{font-size:.78rem;color:var(--mu);margin-bottom:22px}
+    .flabel{font-size:.68rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mu);display:block;margin-bottom:7px}
+
+    /* ── Inputs ── */
+    .finput{width:100%;background:var(--sf);border:1.5px solid var(--br);border-radius:10px;padding:11px 14px;font-family:'Inter',sans-serif;font-size:.92rem;color:var(--dark);outline:none;transition:border-color .18s,box-shadow .18s;appearance:none}
+    .finput:focus{border-color:var(--r);box-shadow:0 0 0 3px rgba(212,5,17,.09);background:#fff}
+    .finput-sm{width:100%;background:var(--sf);border:1.5px solid var(--br);border-radius:10px;padding:10px 13px;font-family:'Inter',sans-serif;font-size:.88rem;color:var(--dark);outline:none;transition:border-color .18s,box-shadow .18s;appearance:none}
+    .finput-sm:focus{border-color:var(--r);box-shadow:0 0 0 3px rgba(212,5,17,.09);background:#fff}
+
+    /* ── Toggle ── */
+    .toggle-wrap{display:flex;align-items:center;gap:14px;background:var(--sf);border:1.5px solid var(--br);border-radius:10px;padding:12px 16px;cursor:pointer;transition:border-color .18s;user-select:none}
     .toggle-wrap:hover{border-color:#bbb}
     .toggle-track{width:46px;height:26px;background:#d1d1d1;border-radius:999px;position:relative;transition:background .25s;flex-shrink:0}
-    .toggle-track.on{background:var(--red)}
+    .toggle-track.on{background:var(--r)}
     .toggle-thumb{width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:transform .22s cubic-bezier(.4,0,.2,1);box-shadow:0 1px 4px rgba(0,0,0,.2)}
     .toggle-track.on .toggle-thumb{transform:translateX(20px)}
     .toggle-info{flex:1}
     .toggle-info strong{font-size:.88rem;font-weight:600;color:var(--dark);display:block}
-    .toggle-info small{font-size:.72rem;color:var(--muted)}
+    .toggle-info small{font-size:.72rem;color:var(--mu)}
+
+    /* ── Pills ── */
     .pill-group{display:grid;gap:8px}
-    .pill-group.cols3{grid-template-columns:repeat(3,1fr)}
-    .pill-group.cols2{grid-template-columns:repeat(2,1fr)}
-    .seg-pill{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 8px;text-align:center;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s}
+    .pill-group.c3{grid-template-columns:repeat(3,1fr)}
+    .pill-group.c2{grid-template-columns:repeat(2,1fr)}
+    .seg-pill{background:var(--sf);border:1.5px solid var(--br);border-radius:10px;padding:10px 8px;text-align:center;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s}
     .seg-pill:hover{border-color:#bbb}
-    .seg-pill.active{border-color:var(--red);background:#fff5f5;box-shadow:0 0 0 2px rgba(212,5,17,.10)}
-    .seg-pill .pill-icon{font-size:1.3rem;display:block;margin-bottom:4px}
-    .seg-pill .pill-label{font-size:.75rem;font-weight:600;color:var(--mid);display:block}
-    .seg-pill .pill-sub{font-size:.62rem;color:var(--muted);display:block;margin-top:2px}
-    .seg-pill.active .pill-label{color:var(--red)}
-    .divider{height:1px;background:var(--border);margin:24px 0}
+    .seg-pill.active{border-color:var(--r);background:#fff5f5;box-shadow:0 0 0 2px rgba(212,5,17,.10)}
+    .seg-pill .pi{font-size:1.25rem;display:block;margin-bottom:4px}
+    .seg-pill .pl{font-size:.74rem;font-weight:600;color:var(--mid);display:block}
+    .seg-pill .ps{font-size:.61rem;color:var(--mu);display:block;margin-top:2px}
+    .seg-pill.active .pl{color:var(--r)}
+
+    /* ── Divider ── */
+    .div{height:1px;background:var(--br);margin:22px 0}
+
+    /* ── Buttons ── */
     .btn-row{display:flex;gap:10px}
-    .btn-calc{flex:1;background:var(--red);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:1px;text-transform:uppercase;border:none;border-radius:12px;padding:14px 24px;cursor:pointer;transition:background .18s,transform .12s,box-shadow .18s;box-shadow:0 4px 14px rgba(212,5,17,.28);display:flex;align-items:center;justify-content:center;gap:8px}
-    .btn-calc:hover{background:#b8040e;transform:translateY(-1px);box-shadow:0 6px 18px rgba(212,5,17,.32)}
-    .btn-calc:active{transform:translateY(0)}
-    .btn-clear{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:14px 20px;font-family:'Inter',sans-serif;font-size:.85rem;color:var(--muted);cursor:pointer;transition:border-color .18s,color .18s}
-    .btn-clear:hover{border-color:#aaa;color:var(--dark)}
-    .error-msg{display:none;font-size:.78rem;color:var(--red);margin-top:8px;font-weight:500}
-    .error-msg.show{display:block}
-    .result-panel{display:none;margin-top:24px;border-radius:16px;overflow:hidden;animation:slideUp .35s cubic-bezier(.4,0,.2,1)}
-    .result-panel.show{display:block}
-    @keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-    .result-header{background:linear-gradient(135deg,#111 0%,#2a2a2a 100%);padding:22px 24px 20px;position:relative;overflow:hidden}
-    .result-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--yellow) 0%,var(--red) 100%)}
-    .result-eyebrow{font-size:.65rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--yellow);margin-bottom:6px}
-    .result-date-main{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:#fff;line-height:1.2}
-    .result-region-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(255,204,0,.15);border:1px solid rgba(255,204,0,.3);border-radius:999px;padding:3px 10px;font-size:.68rem;color:var(--yellow);font-weight:500;margin-top:10px}
-    .timeline-wrap{background:#fafafa;border:1px solid var(--border);border-top:none;border-radius:0 0 16px 16px;padding:20px 22px 18px}
-    .tl-row{display:flex;align-items:flex-start;gap:12px;position:relative;padding-bottom:16px}
+    .btn-main{flex:1;background:var(--r);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:1px;text-transform:uppercase;border:none;border-radius:12px;padding:13px 24px;cursor:pointer;transition:background .18s,transform .12s,box-shadow .18s;box-shadow:0 4px 14px rgba(212,5,17,.28);display:flex;align-items:center;justify-content:center;gap:8px}
+    .btn-main:hover{background:#b8040e;transform:translateY(-1px);box-shadow:0 6px 18px rgba(212,5,17,.32)}
+    .btn-main:active{transform:translateY(0)}
+    .btn-sec{background:var(--sf);border:1.5px solid var(--br);border-radius:12px;padding:13px 20px;font-family:'Inter',sans-serif;font-size:.84rem;color:var(--mu);cursor:pointer;transition:border-color .18s,color .18s}
+    .btn-sec:hover{border-color:#aaa;color:var(--dark)}
+    .btn-ghost{background:transparent;border:1.5px solid var(--br);border-radius:8px;padding:7px 14px;font-family:'Inter',sans-serif;font-size:.78rem;color:var(--mu);cursor:pointer;transition:border-color .18s,color .18s}
+    .btn-ghost:hover{border-color:#aaa;color:var(--dark)}
+    .btn-danger{background:transparent;border:1.5px solid #fca5a5;border-radius:8px;padding:7px 14px;font-family:'Inter',sans-serif;font-size:.78rem;color:#ef4444;cursor:pointer;transition:all .18s}
+    .btn-danger:hover{background:#fef2f2;border-color:#ef4444}
+
+    /* ── Error ── */
+    .err{display:none;font-size:.77rem;color:var(--r);margin-top:8px;font-weight:500}
+    .err.show{display:block}
+
+    /* ── Result panel ── */
+    .res-panel{display:none;margin-top:22px;border-radius:16px;overflow:hidden;animation:slideUp .3s cubic-bezier(.4,0,.2,1)}
+    .res-panel.show{display:block}
+    @keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    .res-hdr{background:linear-gradient(135deg,#111 0%,#2a2a2a 100%);padding:20px 22px 18px;position:relative;overflow:hidden}
+    .res-hdr::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--y) 0%,var(--r) 100%)}
+    .res-eye{font-size:.63rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--y);margin-bottom:5px}
+    .res-date{font-family:'Syne',sans-serif;font-weight:800;font-size:1.45rem;color:#fff;line-height:1.2}
+    .res-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(255,204,0,.15);border:1px solid rgba(255,204,0,.3);border-radius:999px;padding:3px 10px;font-size:.67rem;color:var(--y);font-weight:500;margin-top:9px}
+    .tl-wrap{background:#fafafa;border:1px solid var(--br);border-top:none;border-radius:0 0 16px 16px;padding:18px 20px 16px}
+    .tl-row{display:flex;align-items:flex-start;gap:11px;position:relative;padding-bottom:14px}
     .tl-row:last-child{padding-bottom:0}
-    .tl-row:not(:last-child)::before{content:'';position:absolute;left:14px;top:30px;bottom:0;width:1.5px;background:var(--border)}
-    .tl-dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.82rem;z-index:1}
-    .tl-content{flex:1;padding-top:4px}
-    .tl-title{font-size:.82rem;font-weight:600;color:var(--dark)}
-    .tl-desc{font-size:.72rem;color:var(--muted);margin-top:2px;line-height:1.4}
-    .tl-badge{display:inline-block;background:#fff3e0;border:1px solid #ffd180;border-radius:4px;font-size:.65rem;color:#e65100;padding:1px 6px;margin-top:3px;font-weight:500}
+    .tl-row:not(:last-child)::before{content:'';position:absolute;left:14px;top:29px;bottom:0;width:1.5px;background:var(--br)}
+    .tl-dot{width:29px;height:29px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.8rem;z-index:1}
+    .tl-ct{flex:1;padding-top:4px}
+    .tl-t{font-size:.81rem;font-weight:600;color:var(--dark)}
+    .tl-d{font-size:.71rem;color:var(--mu);margin-top:2px;line-height:1.4}
+    .tl-badge{display:inline-block;background:#fff3e0;border:1px solid #ffd180;border-radius:4px;font-size:.63rem;color:#e65100;padding:1px 6px;margin-top:3px;font-weight:500}
+
+    /* ── Tab 2: Calculadora ── */
+    .cal-result-box{display:none;background:linear-gradient(135deg,#111 0%,#1e1e1e 100%);border-radius:14px;padding:22px 24px;margin-top:20px;animation:slideUp .3s cubic-bezier(.4,0,.2,1)}
+    .cal-result-box.show{display:block}
+    .cal-label{font-size:.63rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--y);margin-bottom:6px}
+    .cal-date{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;color:#fff;line-height:1.15}
+    .cal-sub{font-size:.73rem;color:rgba(255,255,255,.45);margin-top:6px}
+    .cal-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+    .cal-chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:4px 10px;font-size:.68rem;color:rgba(255,255,255,.6)}
+    .cal-chip.red{background:rgba(212,5,17,.18);border-color:rgba(212,5,17,.3);color:#fca5a5}
+    .btn-save-prazo{background:var(--y);color:var(--dark);font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.8px;text-transform:uppercase;border:none;border-radius:8px;padding:9px 18px;cursor:pointer;transition:opacity .18s,transform .12s;margin-top:14px;display:flex;align-items:center;gap:6px}
+    .btn-save-prazo:hover{opacity:.88;transform:translateY(-1px)}
+
+    /* ── Tab 3: Histórico ── */
+    .hist-empty{text-align:center;padding:40px 20px;color:var(--mu)}
+    .hist-empty .he-icon{font-size:2.5rem;margin-bottom:12px;display:block}
+    .hist-empty p{font-size:.82rem}
+    .rec-card{background:var(--sf);border:1.5px solid var(--br);border-radius:12px;padding:14px 16px;margin-bottom:10px;position:relative;transition:border-color .18s}
+    .rec-card:hover{border-color:#bbb}
+    .rec-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .rec-client{font-family:'Syne',sans-serif;font-weight:700;font-size:.92rem;color:var(--dark)}
+    .rec-date-result{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--r)}
+    .rec-meta{font-size:.7rem;color:var(--mu);margin-top:3px;line-height:1.5}
+    .rec-type-badge{display:inline-block;font-size:.62rem;font-weight:600;padding:2px 8px;border-radius:999px;letter-spacing:.5px}
+    .rec-type-badge.sim{background:#fff0f0;color:var(--r);border:1px solid #fca5a5}
+    .rec-type-badge.cal{background:#f0f7ff;color:#2563eb;border:1px solid #93c5fd}
+    .rec-actions{display:flex;gap:6px;flex-shrink:0;margin-top:2px}
+    .hist-controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+    .hist-count{font-size:.75rem;color:var(--mu)}
+    .search-box{background:var(--sf);border:1.5px solid var(--br);border-radius:8px;padding:8px 12px;font-size:.82rem;color:var(--dark);outline:none;width:180px;transition:border-color .18s}
+    .search-box:focus{border-color:var(--r)}
+    .search-box::placeholder{color:#bbb}
+
+    /* ── Save modal ── */
+    .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:100;align-items:center;justify-content:center}
+    .modal-bg.show{display:flex}
+    .modal{background:#fff;border-radius:18px;padding:28px;width:100%;max-width:420px;margin:16px;animation:slideUp .25s cubic-bezier(.4,0,.2,1)}
+    .modal-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;color:var(--dark);margin-bottom:4px}
+    .modal-sub{font-size:.75rem;color:var(--mu);margin-bottom:20px}
+    .modal-actions{display:flex;gap:10px;margin-top:20px}
+
     @keyframes truckBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
     .truck-icon{display:inline-block;animation:truckBounce 1.4s ease-in-out infinite}
-    .field{margin-bottom:20px}
+    .field{margin-bottom:18px}
+
+    /* ── Footer ── */
+    .footer{margin-top:24px;font-size:.68rem;color:rgba(255,255,255,.25);text-align:center;letter-spacing:.5px}
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="logo">
-      <div class="logo-badge">DHL</div>
-      <div class="logo-tag"><span>Express</span><span>Simulador de Entrega</span></div>
-    </div>
-    <div class="year-pill">Brasil 2026</div>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-badge">DHL</div>
+    <div class="logo-tag"><span>Express</span><span>Central de Ferramentas</span></div>
   </div>
+  <div class="year-pill">Brasil 2026</div>
+</div>
 
-  <div class="card">
-    <div class="card-accent"></div>
-    <div class="card-body">
-      <div class="section-title">Calcular Prazo</div>
-      <p class="section-sub">Preencha os campos abaixo para obter a previsão de entrega.</p>
+<!-- Tab nav -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('sim',this)">
+    <span class="tab-icon">🚚</span>Simulador de Entrega
+  </button>
+  <button class="tab-btn" onclick="switchTab('cal',this)">
+    <span class="tab-icon">📅</span>Calculadora de Prazo
+  </button>
+  <button class="tab-btn" onclick="switchTab('hist',this)">
+    <span class="tab-icon">📋</span>Histórico
+    <span id="histBadge" style="display:none;background:var(--r);color:#fff;font-size:.6rem;font-weight:700;padding:1px 6px;border-radius:999px;margin-left:4px;vertical-align:middle"></span>
+  </button>
+</div>
 
-      <div class="field">
-        <label class="flabel" for="releaseDate">Data de Liberação Contratual</label>
-        <input type="date" id="releaseDate" class="finput" min="2026-01-01" max="2026-12-31" />
-      </div>
+<!-- ═══════════════════════════════════════════════
+     ABA 1 — SIMULADOR DE ENTREGA
+════════════════════════════════════════════════ -->
+<div class="card active" id="card-sim">
+  <div class="card-accent"></div>
+  <div class="card-body">
+    <div class="sec-title">Simulador de Entrega</div>
+    <p class="sec-sub">Calcule a previsão completa com produção, expedição e trânsito.</p>
 
-      <div class="field">
-        <label class="flabel">Status de Estoque</label>
-        <div class="toggle-wrap" onclick="toggleStock()">
-          <div class="toggle-track on" id="toggleTrack"><div class="toggle-thumb"></div></div>
-          <div class="toggle-info">
-            <strong id="stockLabel">Com Estoque</strong>
-            <small id="stockSub">Pronto para expedição</small>
-          </div>
+    <div class="field">
+      <label class="flabel" for="releaseDate">Data de Liberação Contratual</label>
+      <input type="date" id="releaseDate" class="finput" min="2026-01-01" max="2026-12-31"/>
+    </div>
+
+    <div class="field">
+      <label class="flabel">Status de Estoque</label>
+      <div class="toggle-wrap" onclick="toggleStock()">
+        <div class="toggle-track on" id="toggleTrack"><div class="toggle-thumb"></div></div>
+        <div class="toggle-info">
+          <strong id="stockLabel">Com Estoque</strong>
+          <small id="stockSub">Pronto para expedição</small>
         </div>
-      </div>
-
-      <div class="field">
-        <label class="flabel">Porte do Pedido</label>
-        <div class="pill-group cols3" id="sizeGroup">
-          <div class="seg-pill active" data-size="small" onclick="selectSize(this)">
-            <span class="pill-icon">📦</span><span class="pill-label">Pequeno</span><span class="pill-sub">até 10 kg</span>
-          </div>
-          <div class="seg-pill" data-size="medium" onclick="selectSize(this)">
-            <span class="pill-icon">🗃</span><span class="pill-label">Médio</span><span class="pill-sub">10–100 kg</span>
-          </div>
-          <div class="seg-pill" data-size="large" onclick="selectSize(this)">
-            <span class="pill-icon">🏗</span><span class="pill-label">Grande</span><span class="pill-sub">&gt;100 kg</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="field">
-        <label class="flabel">Região de Destino</label>
-        <div class="pill-group cols2" id="regionGroup">
-          <div class="seg-pill active" data-region="sul" onclick="selectRegion(this)">
-            <span class="pill-icon">🌲</span><span class="pill-label">Sul</span><span class="pill-sub">PR · SC · RS</span>
-          </div>
-          <div class="seg-pill" data-region="sudeste" onclick="selectRegion(this)">
-            <span class="pill-icon">🏙</span><span class="pill-label">Sudeste</span><span class="pill-sub">SP · RJ · MG · ES</span>
-          </div>
-          <div class="seg-pill" data-region="centroeste" onclick="selectRegion(this)">
-            <span class="pill-icon">🌾</span><span class="pill-label">Centro-Oeste</span><span class="pill-sub">GO · MT · MS · DF</span>
-          </div>
-          <div class="seg-pill" data-region="nordeste" onclick="selectRegion(this)">
-            <span class="pill-icon">🌊</span><span class="pill-label">Nordeste</span><span class="pill-sub">BA · PE · CE · …</span>
-          </div>
-          <div class="seg-pill" data-region="norte" onclick="selectRegion(this)" style="grid-column:span 2">
-            <span class="pill-icon">🌳</span><span class="pill-label">Norte</span><span class="pill-sub">AM · PA · RO · AC · RR · AP · TO</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="divider"></div>
-      <div id="errorMsg" class="error-msg">⚠ Por favor, selecione a data de liberação contratual.</div>
-
-      <div class="btn-row">
-        <button class="btn-calc" onclick="calcular()"><span class="truck-icon">🚚</span> Calcular Entrega</button>
-        <button class="btn-clear" onclick="limpar()">Limpar</button>
-      </div>
-
-      <div id="resultPanel" class="result-panel">
-        <div class="result-header">
-          <div class="result-eyebrow">📦 Previsão de Entrega</div>
-          <div id="resultDateMain" class="result-date-main">—</div>
-          <div id="resultRegionTag" class="result-region-tag">—</div>
-        </div>
-        <div class="timeline-wrap"><div id="timeline"></div></div>
       </div>
     </div>
+
+    <div class="field">
+      <label class="flabel">Porte do Pedido</label>
+      <div class="pill-group c3" id="sizeGroup">
+        <div class="seg-pill active" data-size="small" onclick="selSize(this)">
+          <span class="pi">📦</span><span class="pl">Pequeno</span><span class="ps">até 10 kg</span>
+        </div>
+        <div class="seg-pill" data-size="medium" onclick="selSize(this)">
+          <span class="pi">🗃</span><span class="pl">Médio</span><span class="ps">10–100 kg</span>
+        </div>
+        <div class="seg-pill" data-size="large" onclick="selSize(this)">
+          <span class="pi">🏗</span><span class="pl">Grande</span><span class="ps">&gt;100 kg</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="flabel">Região de Destino</label>
+      <div class="pill-group c2" id="regionGroup">
+        <div class="seg-pill active" data-region="sul" onclick="selRegion(this)">
+          <span class="pi">🌲</span><span class="pl">Sul</span><span class="ps">PR · SC · RS</span>
+        </div>
+        <div class="seg-pill" data-region="sudeste" onclick="selRegion(this)">
+          <span class="pi">🏙</span><span class="pl">Sudeste</span><span class="ps">SP · RJ · MG · ES</span>
+        </div>
+        <div class="seg-pill" data-region="centroeste" onclick="selRegion(this)">
+          <span class="pi">🌾</span><span class="pl">Centro-Oeste</span><span class="ps">GO · MT · MS · DF</span>
+        </div>
+        <div class="seg-pill" data-region="nordeste" onclick="selRegion(this)">
+          <span class="pi">🌊</span><span class="pl">Nordeste</span><span class="ps">BA · PE · CE · …</span>
+        </div>
+        <div class="seg-pill" data-region="norte" onclick="selRegion(this)" style="grid-column:span 2">
+          <span class="pi">🌳</span><span class="pl">Norte</span><span class="ps">AM · PA · RO · AC · RR · AP · TO</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="div"></div>
+    <div id="simErr" class="err">⚠ Por favor, selecione a data de liberação contratual.</div>
+    <div class="btn-row">
+      <button class="btn-main" onclick="calcSim()"><span class="truck-icon">🚚</span> Calcular Entrega</button>
+      <button class="btn-sec" onclick="limparSim()">Limpar</button>
+    </div>
+
+    <div id="simResult" class="res-panel">
+      <div class="res-hdr">
+        <div class="res-eye">📦 Previsão de Entrega</div>
+        <div id="simDateMain" class="res-date">—</div>
+        <div id="simTag" class="res-tag">—</div>
+        <button class="btn-save-prazo" onclick="openModal('sim')" style="margin-top:14px">💾 Salvar no Histórico</button>
+      </div>
+      <div class="tl-wrap"><div id="simTL"></div></div>
+    </div>
   </div>
+</div>
 
-  <p style="margin-top:20px;font-size:.7rem;color:rgba(255,255,255,.3);text-align:center;letter-spacing:.5px;">
-    Feriados nacionais 2026 · Dias úteis · Distância estimada a partir de São Paulo
-  </p>
+<!-- ═══════════════════════════════════════════════
+     ABA 2 — CALCULADORA DE PRAZO
+════════════════════════════════════════════════ -->
+<div class="card" id="card-cal">
+  <div class="card-accent"></div>
+  <div class="card-body">
+    <div class="sec-title">Calculadora de Prazo</div>
+    <p class="sec-sub">Informe quantos dias úteis faltam e descubra a data-alvo a partir de hoje.</p>
 
-  <script>
-    const HOLIDAYS = new Set(['2026-01-01','2026-02-16','2026-02-17','2026-04-03','2026-04-21','2026-05-01','2026-06-04','2026-09-07','2026-10-12','2026-11-02','2026-11-20','2026-12-25']);
-    const HOLIDAY_NAMES = {'2026-01-01':'Confraternização Universal','2026-02-16':'Carnaval','2026-02-17':'Carnaval','2026-04-03':'Paixão de Cristo','2026-04-21':'Tiradentes','2026-05-01':'Dia do Trabalho','2026-06-04':'Corpus Christi','2026-09-07':'Independência do Brasil','2026-10-12':'N. Sra. Aparecida','2026-11-02':'Finados','2026-11-20':'Consciência Negra','2026-12-25':'Natal'};
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" class="field">
+      <div>
+        <label class="flabel" for="calDays">Quantidade de Dias</label>
+        <input type="number" id="calDays" class="finput" placeholder="ex: 22" min="1" max="365"/>
+      </div>
+      <div>
+        <label class="flabel" for="calType">Tipo de Dias</label>
+        <select id="calType" class="finput">
+          <option value="biz">Dias Úteis</option>
+          <option value="cal">Dias Corridos</option>
+        </select>
+      </div>
+    </div>
 
-    // Dias úteis de trânsito por região e porte (distância de SP)
-    const DELIVERY_DAYS = {
-      sul:        {small:9,  medium:10, large:12},
-      sudeste:    {small:8,  medium:10, large:11},
-      centroeste: {small:11, medium:13, large:15},
-      nordeste:   {small:13, medium:14, large:15},
-      norte:      {small:14, medium:15, large:16}
-    };
-    const REGION_LABELS = {sul:'Sul (PR · SC · RS)',sudeste:'Sudeste (SP · RJ · MG · ES)',centroeste:'Centro-Oeste (GO · MT · MS · DF)',nordeste:'Nordeste (BA · PE · CE · …)',norte:'Norte (AM · PA · RO · …)'};
-    const REGION_ICONS  = {sul:'🌲',sudeste:'🏙',centroeste:'🌾',nordeste:'🌊',norte:'🌳'};
-    const SIZE_LABELS   = {small:'Pedido Pequeno (até 10 kg)',medium:'Pedido Médio (10–100 kg)',large:'Pedido Grande (>100 kg)'};
+    <div class="field">
+      <label class="flabel" for="calStart">Data de Início <span style="font-weight:400;font-style:italic;letter-spacing:0;text-transform:none">(padrão: hoje)</span></label>
+      <input type="date" id="calStart" class="finput"/>
+    </div>
 
-    let hasStock=true, selectedSize='small', selectedRegion='sul';
+    <div class="field">
+      <label class="flabel" for="calObs">Observação <span style="font-weight:400;font-style:italic;letter-spacing:0;text-transform:none">(opcional)</span></label>
+      <input type="text" id="calObs" class="finput" placeholder="ex: Pedido #1042 — Cliente Alfa"/>
+    </div>
 
-    function toKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-    function isBusinessDay(d){const w=d.getDay();return w!==0&&w!==6&&!HOLIDAYS.has(toKey(d))}
-    function addCalDays(d,n){const r=new Date(d);r.setDate(r.getDate()+n);return r}
-    function addBizDays(d,n){const r=new Date(d);let a=0;while(a<n){r.setDate(r.getDate()+1);if(isBusinessDay(r))a++}return r}
-    function nextBizDay(d){const r=new Date(d);while(!isBusinessDay(r))r.setDate(r.getDate()+1);return r}
-    function fmtLong(d){const ds=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'],ms=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];return String(d.getDate()).padStart(2,'0')+' de '+ms[d.getMonth()]+' de '+d.getFullYear()+' · '+ds[d.getDay()]}
-    function fmtShort(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
-    function dayName(d){return['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][d.getDay()]}
-    function getHols(from,to){const h=[],c=new Date(from);while(c<=to){const k=toKey(c);if(HOLIDAYS.has(k))h.push({name:HOLIDAY_NAMES[k]});c.setDate(c.getDate()+1)}return h}
+    <div class="div"></div>
+    <div id="calErr" class="err">⚠ Informe a quantidade de dias.</div>
+    <div class="btn-row">
+      <button class="btn-main" onclick="calcPrazo()">📅 Calcular Data</button>
+      <button class="btn-sec" onclick="limparCal()">Limpar</button>
+    </div>
 
-    function toggleStock(){hasStock=!hasStock;document.getElementById('toggleTrack').classList.toggle('on',hasStock);document.getElementById('stockLabel').textContent=hasStock?'Com Estoque':'Sem Estoque';document.getElementById('stockSub').textContent=hasStock?'Pronto para expedição':'+15 dias corridos de produção'}
-    function selectSize(el){document.querySelectorAll('#sizeGroup .seg-pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');selectedSize=el.dataset.size}
-    function selectRegion(el){document.querySelectorAll('#regionGroup .seg-pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');selectedRegion=el.dataset.region}
+    <div id="calResult" class="cal-result-box">
+      <div class="cal-label">📅 Data-alvo</div>
+      <div id="calDateOut" class="cal-date">—</div>
+      <div id="calSubOut" class="cal-sub">—</div>
+      <div id="calChips" class="cal-chips"></div>
+      <button class="btn-save-prazo" onclick="openModal('cal')">💾 Salvar no Histórico</button>
+    </div>
+  </div>
+</div>
 
-    function calcular(){
-      const err=document.getElementById('errorMsg'),raw=document.getElementById('releaseDate').value;
-      if(!raw){err.classList.add('show');return}err.classList.remove('show');
-      const [y,m,d]=raw.split('-').map(Number),rel=new Date(y,m-1,d);
-      const hasProd=!hasStock,prodEnd=hasProd?addCalDays(rel,15):new Date(rel);
-      const ship=nextBizDay(prodEnd),biz=DELIVERY_DAYS[selectedRegion][selectedSize],del=addBizDays(ship,biz),hols=getHols(ship,del);
-      render(rel,prodEnd,ship,del,biz,hols,hasProd);
-    }
+<!-- ═══════════════════════════════════════════════
+     ABA 3 — HISTÓRICO
+════════════════════════════════════════════════ -->
+<div class="card" id="card-hist">
+  <div class="card-accent"></div>
+  <div class="card-body">
+    <div class="sec-title">Histórico de Prazos</div>
+    <p class="sec-sub">Registro de todos os cálculos salvos para clientes.</p>
 
-    function render(rel,prodEnd,ship,del,biz,hols,hasProd){
-      document.getElementById('resultDateMain').textContent=fmtLong(del);
-      document.getElementById('resultRegionTag').innerHTML=REGION_ICONS[selectedRegion]+' '+REGION_LABELS[selectedRegion]+' · '+biz+' dias úteis de trânsito';
-      const tl=document.getElementById('timeline');tl.innerHTML='';
-      const steps=[
-        {bg:'#e8f5e9',col:'#2e7d32',icon:'📋',title:'Liberação Contratual',desc:fmtShort(rel)+' · '+dayName(rel)},
-        ...(hasProd?[{bg:'#fff8e1',col:'#f57f17',icon:'🏭',title:'Produção (+15 dias corridos)',desc:'Término: '+fmtShort(prodEnd)+' · '+dayName(prodEnd)}]:[]),
-        {bg:'#fce4ec',col:'#c62828',icon:'🚀',title:'Expedição · '+SIZE_LABELS[selectedSize],desc:'Saída: '+fmtShort(ship)+' · Trânsito de '+biz+' dias úteis → '+REGION_LABELS[selectedRegion].split(' ')[0]},
-        ...(hols.length>0?[{bg:'#fff3e0',col:'#e65100',icon:'🗓',title:hols.length+' feriado(s) desconsiderado(s)',desc:hols.slice(0,3).map(h=>h.name).join(', ')+(hols.length>3?' +mais '+(hols.length-3):''),badge:true}]:[]),
-        {bg:'#FFCC00',col:'#333',icon:'✅',title:'Previsão de Entrega',desc:fmtShort(del)+' · '+dayName(del),bold:true}
-      ];
-      steps.forEach(s=>{
-        const r=document.createElement('div');r.className='tl-row';
-        r.innerHTML='<div class="tl-dot" style="background:'+s.bg+';border:1.5px solid '+s.col+'22"><span>'+s.icon+'</span></div><div class="tl-content"><div class="tl-title"'+(s.bold?' style="font-size:.86rem"':'')+'>'+s.title+'</div><div class="tl-desc">'+s.desc+'</div>'+(s.badge?'<span class="tl-badge">⚠ Pulados no cálculo</span>':'')+'</div>';
-        tl.appendChild(r);
-      });
-      const p=document.getElementById('resultPanel');p.classList.remove('show');void p.offsetWidth;p.classList.add('show');
-    }
+    <div class="hist-controls">
+      <span class="hist-count" id="histCount">0 registros</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input type="text" class="search-box" id="searchBox" placeholder="🔍 Buscar..." oninput="renderHist()"/>
+        <button class="btn-danger" onclick="clearAll()">Limpar tudo</button>
+      </div>
+    </div>
 
-    function limpar(){
-      document.getElementById('releaseDate').value='';
-      document.getElementById('errorMsg').classList.remove('show');
-      document.getElementById('resultPanel').classList.remove('show');
-      document.getElementById('timeline').innerHTML='';
-      hasStock=true;document.getElementById('toggleTrack').classList.add('on');
-      document.getElementById('stockLabel').textContent='Com Estoque';document.getElementById('stockSub').textContent='Pronto para expedição';
-      selectedSize='small';document.querySelectorAll('#sizeGroup .seg-pill').forEach((p,i)=>p.classList.toggle('active',i===0));
-      selectedRegion='sul';document.querySelectorAll('#regionGroup .seg-pill').forEach((p,i)=>p.classList.toggle('active',i===0));
-    }
-  </script>
+    <div id="histList"></div>
+  </div>
+</div>
+
+<!-- Footer -->
+<p class="footer">Feriados nacionais 2026 · Dias úteis · Distância a partir de São Paulo</p>
+
+<!-- ═══════════════════════════════════════════════
+     MODAL — SALVAR NO HISTÓRICO
+════════════════════════════════════════════════ -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-title">💾 Salvar no Histórico</div>
+    <p class="modal-sub">Adicione um nome de cliente e uma observação para identificar este registro.</p>
+    <div class="field">
+      <label class="flabel" for="mClient">Nome do Cliente / Pedido *</label>
+      <input type="text" id="mClient" class="finput-sm" placeholder="ex: Cliente Alfa — Pedido #1042"/>
+    </div>
+    <div class="field" style="margin-bottom:0">
+      <label class="flabel" for="mNote">Observação</label>
+      <input type="text" id="mNote" class="finput-sm" placeholder="ex: Aprovado em reunião de 09/04"/>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-main" onclick="saveRecord()">Salvar</button>
+      <button class="btn-sec" onclick="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── HOLIDAYS 2026 ────────────────────────────────────────────────────────
+const HOLIDAYS=new Set(['2026-01-01','2026-02-16','2026-02-17','2026-04-03','2026-04-21','2026-05-01','2026-06-04','2026-09-07','2026-10-12','2026-11-02','2026-11-20','2026-12-25']);
+const HOLIDAY_NAMES={'2026-01-01':'Confraternização Universal','2026-02-16':'Carnaval','2026-02-17':'Carnaval','2026-04-03':'Paixão de Cristo','2026-04-21':'Tiradentes','2026-05-01':'Dia do Trabalho','2026-06-04':'Corpus Christi','2026-09-07':'Independência','2026-10-12':'N.Sra.Aparecida','2026-11-02':'Finados','2026-11-20':'Consciência Negra','2026-12-25':'Natal'};
+const DELIVERY_DAYS={sul:{small:9,medium:10,large:12},sudeste:{small:8,medium:10,large:11},centroeste:{small:11,medium:13,large:15},nordeste:{small:13,medium:14,large:15},norte:{small:14,medium:15,large:16}};
+const REGION_LABELS={sul:'Sul (PR·SC·RS)',sudeste:'Sudeste (SP·RJ·MG·ES)',centroeste:'Centro-Oeste (GO·MT·MS·DF)',nordeste:'Nordeste (BA·PE·CE·…)',norte:'Norte (AM·PA·RO·…)'};
+const REGION_ICONS={sul:'🌲',sudeste:'🏙',centroeste:'🌾',nordeste:'🌊',norte:'🌳'};
+const SIZE_LABELS={small:'Pequeno (até 10kg)',medium:'Médio (10–100kg)',large:'Grande (>100kg)'};
+
+// ─── DATE UTILS ───────────────────────────────────────────────────────────
+function toKey(d){return d.getFullYear()+'-'+S2(d.getMonth()+1)+'-'+S2(d.getDate())}
+function S2(n){return String(n).padStart(2,'0')}
+function isBiz(d){const w=d.getDay();return w!==0&&w!==6&&!HOLIDAYS.has(toKey(d))}
+function addCal(d,n){const r=new Date(d);r.setDate(r.getDate()+n);return r}
+function addBiz(d,n){const r=new Date(d);let a=0;while(a<n){r.setDate(r.getDate()+1);if(isBiz(r))a++}return r}
+function addBizNoHol(d,n){const r=new Date(d);let a=0;while(a<n){r.setDate(r.getDate()+1);const w=r.getDay();if(w!==0&&w!==6)a++}return r}
+function nextBiz(d){const r=new Date(d);while(!isBiz(r))r.setDate(r.getDate()+1);return r}
+function fmtLong(d){const ds=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'],ms=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];return S2(d.getDate())+' de '+ms[d.getMonth()]+' de '+d.getFullYear()+' · '+ds[d.getDay()]}
+function fmtShort(d){return S2(d.getDate())+'/'+S2(d.getMonth()+1)+'/'+d.getFullYear()}
+function dayN(d){return['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][d.getDay()]}
+function getHols(a,b){const h=[],c=new Date(a);while(c<=b){const k=toKey(c);if(HOLIDAYS.has(k))h.push(HOLIDAY_NAMES[k]);c.setDate(c.getDate()+1)}return h}
+function todayDate(){const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
+
+// ─── TAB SWITCH ───────────────────────────────────────────────────────────
+function switchTab(id,btn){
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('card-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='hist')renderHist();
+}
+
+// ─── SIM STATE ────────────────────────────────────────────────────────────
+let hasStock=true,selSz='small',selReg='sul';
+let simLastResult=null;
+
+function toggleStock(){hasStock=!hasStock;document.getElementById('toggleTrack').classList.toggle('on',hasStock);document.getElementById('stockLabel').textContent=hasStock?'Com Estoque':'Sem Estoque';document.getElementById('stockSub').textContent=hasStock?'Pronto para expedição':'+15 dias corridos de produção'}
+function selSize(el){document.querySelectorAll('#sizeGroup .seg-pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');selSz=el.dataset.size}
+function selRegion(el){document.querySelectorAll('#regionGroup .seg-pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');selReg=el.dataset.region}
+
+function calcSim(){
+  const err=document.getElementById('simErr'),raw=document.getElementById('releaseDate').value;
+  if(!raw){err.classList.add('show');return}err.classList.remove('show');
+  const[y,m,d]=raw.split('-').map(Number),rel=new Date(y,m-1,d);
+  const hasProd=!hasStock,prodEnd=hasProd?addCal(rel,15):new Date(rel);
+  const ship=nextBiz(prodEnd),biz=DELIVERY_DAYS[selReg][selSz],del=addBiz(ship,biz),hols=getHols(ship,del);
+  simLastResult={type:'sim',rel,prodEnd,ship,del,biz,hols,hasProd,region:selReg,size:selSz};
+  renderSim(simLastResult);
+}
+
+function renderSim({rel,prodEnd,ship,del,biz,hols,hasProd,region,size}){
+  document.getElementById('simDateMain').textContent=fmtLong(del);
+  document.getElementById('simTag').innerHTML=REGION_ICONS[region]+' '+REGION_LABELS[region]+' · '+biz+' dias úteis';
+  const tl=document.getElementById('simTL');tl.innerHTML='';
+  const steps=[
+    {bg:'#e8f5e9',col:'#2e7d32',icon:'📋',t:'Liberação Contratual',d:fmtShort(rel)+' · '+dayN(rel)},
+    ...(hasProd?[{bg:'#fff8e1',col:'#f57f17',icon:'🏭',t:'Produção (+15 dias corridos)',d:'Término: '+fmtShort(prodEnd)+' · '+dayN(prodEnd)}]:[]),
+    {bg:'#fce4ec',col:'#c62828',icon:'🚀',t:'Expedição · '+SIZE_LABELS[size],d:'Saída: '+fmtShort(ship)+' · '+biz+' dias úteis → '+REGION_LABELS[region].split(' ')[0]},
+    ...(hols.length>0?[{bg:'#fff3e0',col:'#e65100',icon:'🗓',t:hols.length+' feriado(s) desconsiderado(s)',d:hols.slice(0,3).join(', ')+(hols.length>3?' +mais '+(hols.length-3):''),badge:true}]:[]),
+    {bg:'#FFCC00',col:'#333',icon:'✅',t:'Previsão de Entrega',d:fmtShort(del)+' · '+dayN(del),bold:true}
+  ];
+  steps.forEach(s=>{
+    const r=document.createElement('div');r.className='tl-row';
+    r.innerHTML='<div class="tl-dot" style="background:'+s.bg+';border:1.5px solid '+s.col+'22"><span>'+s.icon+'</span></div><div class="tl-ct"><div class="tl-t"'+(s.bold?' style="font-size:.85rem"':'')+'>'+s.t+'</div><div class="tl-d">'+s.d+'</div>'+(s.badge?'<span class="tl-badge">⚠ Pulados no cálculo</span>':'')+'</div>';
+    tl.appendChild(r);
+  });
+  const p=document.getElementById('simResult');p.classList.remove('show');void p.offsetWidth;p.classList.add('show');
+}
+
+function limparSim(){
+  document.getElementById('releaseDate').value='';
+  document.getElementById('simErr').classList.remove('show');
+  document.getElementById('simResult').classList.remove('show');
+  document.getElementById('simTL').innerHTML='';
+  simLastResult=null;
+  hasStock=true;document.getElementById('toggleTrack').classList.add('on');
+  document.getElementById('stockLabel').textContent='Com Estoque';document.getElementById('stockSub').textContent='Pronto para expedição';
+  selSz='small';document.querySelectorAll('#sizeGroup .seg-pill').forEach((p,i)=>p.classList.toggle('active',i===0));
+  selReg='sul';document.querySelectorAll('#regionGroup .seg-pill').forEach((p,i)=>p.classList.toggle('active',i===0));
+}
+
+// ─── CALC PRAZO ───────────────────────────────────────────────────────────
+let calLastResult=null;
+
+// Set today as default
+window.addEventListener('DOMContentLoaded',()=>{
+  const t=todayDate();
+  document.getElementById('calStart').value=toKey(t);
+  renderHist();
+});
+
+function calcPrazo(){
+  const err=document.getElementById('calErr');
+  const nd=parseInt(document.getElementById('calDays').value);
+  if(!nd||nd<1){err.classList.add('show');return}err.classList.remove('show');
+  const type=document.getElementById('calType').value;
+  const startRaw=document.getElementById('calStart').value;
+  const[y,m,d]=startRaw.split('-').map(Number);
+  const start=new Date(y,m-1,d);
+  const target=type==='biz'?addBizNoHol(start,nd):addCal(start,nd);
+  const hols=[];
+  const obs=document.getElementById('calObs').value.trim();
+  calLastResult={type:'cal',nd,calType:type,start,target,hols,obs};
+
+  document.getElementById('calDateOut').textContent=fmtLong(target);
+  document.getElementById('calSubOut').textContent='A partir de '+fmtShort(start)+' + '+nd+' dias '+(type==='biz'?'úteis':'corridos');
+
+  const chips=document.getElementById('calChips');chips.innerHTML='';
+  const totalCal=Math.round((target-start)/(1000*60*60*24));
+  [
+    {label:'📆 '+totalCal+' dias corridos no total',red:false},
+    
+    {label:'📅 Chega em '+dayN(target),red:false},
+  ].forEach(c=>{
+    const el=document.createElement('div');
+    el.className='cal-chip'+(c.red?' red':'');
+    el.textContent=c.label;
+    chips.appendChild(el);
+  });
+
+  const box=document.getElementById('calResult');box.classList.remove('show');void box.offsetWidth;box.classList.add('show');
+}
+
+function limparCal(){
+  document.getElementById('calDays').value='';
+  document.getElementById('calObs').value='';
+  document.getElementById('calType').value='biz';
+  const t=todayDate();document.getElementById('calStart').value=toKey(t);
+  document.getElementById('calErr').classList.remove('show');
+  document.getElementById('calResult').classList.remove('show');
+  calLastResult=null;
+}
+
+// ─── MODAL ────────────────────────────────────────────────────────────────
+let modalContext=null;
+
+function openModal(ctx){
+  // Pre-fill obs if cal has obs
+  if(ctx==='cal'&&calLastResult&&calLastResult.obs){
+    document.getElementById('mNote').value=calLastResult.obs;
+  }
+  modalContext=ctx;
+  document.getElementById('modalBg').classList.add('show');
+  document.getElementById('mClient').focus();
+}
+function closeModal(){document.getElementById('modalBg').classList.remove('show');document.getElementById('mClient').value='';document.getElementById('mNote').value='';modalContext=null}
+
+document.getElementById('modalBg').addEventListener('click',function(e){if(e.target===this)closeModal()});
+
+function saveRecord(){
+  const client=document.getElementById('mClient').value.trim();
+  if(!client){document.getElementById('mClient').style.borderColor='var(--r)';return}
+  document.getElementById('mClient').style.borderColor='';
+  const note=document.getElementById('mNote').value.trim();
+  const now=new Date();
+  let rec={id:Date.now(),client,note,savedAt:fmtShort(now)+' '+S2(now.getHours())+':'+S2(now.getMinutes())};
+
+  if(modalContext==='sim'&&simLastResult){
+    Object.assign(rec,{
+      recType:'sim',
+      resultDate:fmtLong(simLastResult.del),
+      resultShort:fmtShort(simLastResult.del),
+      detail:'Entrega via DHL · '+REGION_LABELS[simLastResult.region]+' · '+SIZE_LABELS[simLastResult.size]+' · '+simLastResult.biz+' dias úteis',
+      hasStock,region:simLastResult.region,size:simLastResult.size,
+    });
+  } else if(modalContext==='cal'&&calLastResult){
+    Object.assign(rec,{
+      recType:'cal',
+      resultDate:fmtLong(calLastResult.target),
+      resultShort:fmtShort(calLastResult.target),
+      detail:'Prazo: '+calLastResult.nd+' dias '+(calLastResult.calType==='biz'?'úteis':'corridos')+' a partir de '+fmtShort(calLastResult.start),
+    });
+  }
+
+  const records=getRecords();
+  records.unshift(rec);
+  saveRecords(records);
+  closeModal();
+  updateBadge();
+}
+
+// ─── STORAGE ──────────────────────────────────────────────────────────────
+function getRecords(){try{return JSON.parse(localStorage.getItem('dhl_records')||'[]')}catch{return[]}}
+function saveRecords(r){localStorage.setItem('dhl_records',JSON.stringify(r))}
+function updateBadge(){
+  const n=getRecords().length;
+  const b=document.getElementById('histBadge');
+  if(n>0){b.textContent=n;b.style.display='inline'}else{b.style.display='none'}
+}
+
+// ─── HISTORY RENDER ───────────────────────────────────────────────────────
+function renderHist(){
+  const records=getRecords();
+  const q=(document.getElementById('searchBox').value||'').toLowerCase();
+  const filtered=q?records.filter(r=>(r.client+r.note+r.resultShort+r.detail).toLowerCase().includes(q)):records;
+  const list=document.getElementById('histList');
+  document.getElementById('histCount').textContent=filtered.length+' registro'+(filtered.length!==1?'s':'');
+  updateBadge();
+
+  if(filtered.length===0){
+    list.innerHTML='<div class="hist-empty"><span class="he-icon">'+(records.length===0?'📭':'🔍')+'</span><p>'+(records.length===0?'Nenhum prazo salvo ainda.<br>Use o Simulador ou a Calculadora e clique em <strong>Salvar no Histórico</strong>.':'Nenhum resultado encontrado para "'+q+'".')+'</p></div>';
+    return;
+  }
+
+  list.innerHTML='';
+  filtered.forEach(rec=>{
+    const card=document.createElement('div');card.className='rec-card';
+    card.innerHTML=`
+      <div class="rec-top">
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+            <span class="rec-client">${esc(rec.client)}</span>
+            <span class="rec-type-badge ${rec.recType}">${rec.recType==='sim'?'🚚 Simulador':'📅 Calculadora'}</span>
+          </div>
+          <div class="rec-date-result">${esc(rec.resultShort||'—')}</div>
+          <div class="rec-meta">${esc(rec.detail||'')}</div>
+          ${rec.note?'<div class="rec-meta" style="margin-top:3px;font-style:italic">📝 '+esc(rec.note)+'</div>':''}
+          <div class="rec-meta" style="margin-top:5px;color:#bbb">Salvo em ${esc(rec.savedAt)}</div>
+        </div>
+        <div class="rec-actions">
+          <button class="btn-danger" onclick="deleteRec(${rec.id})">✕</button>
+        </div>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function deleteRec(id){
+  const recs=getRecords().filter(r=>r.id!==id);
+  saveRecords(recs);renderHist();
+}
+function clearAll(){if(confirm('Tem certeza que deseja apagar todos os registros?')){saveRecords([]);renderHist();}}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+// init badge
+updateBadge();
+</script>
 </body>
 </html>
